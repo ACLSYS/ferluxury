@@ -1,0 +1,7 @@
+# robots.txt — Fernando González Luxury Wedding & Event Planner
+# Se permite el rastreo de buscadores (Googlebot, OAI-SearchBot, Claude-SearchBot, Claude-User, etc.).
+# Nota: no se bloquean CSS, JS ni imágenes.
+User-agent: *
+Allow: /
+
+Sitemap: https://TU-DOMINIO.com/sitemap.xml

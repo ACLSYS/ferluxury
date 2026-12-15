@@ -1,0 +1,8 @@
+Coloca aquí tus imágenes (los nombres ya están referenciados en el sitio):
+
+  logo.png      Logo (se muestra en el menú y en el footer; sobre el hero se vuelve blanco por CSS)
+  sello.png     Sello circular "Eventos Luxury" (página de servicios)
+  favicon.png   Icono de la pestaña (por ejemplo 512x512)
+
+Las fotos todavía son placeholders de color con etiqueta. Al reemplazarlos por <img>,
+agrega siempre alt descriptivo y width/height; las que estén bajo el primer pantallazo, loading="lazy".
