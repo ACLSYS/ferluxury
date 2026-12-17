@@ -96,14 +96,19 @@ nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height
 nav a[aria-current="page"]::after,nav a:focus-visible::after{transform:scaleX(1)}
 
 /* ---------- 7. Hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;color:#fff}
-.hero-bg{position:absolute;inset:-8% 0;background:#6d6259 url("../img/hero.jpg") center/cover no-repeat;will-change:transform}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(28,25,23,.5)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:130px 0 calc(120px + env(safe-area-inset-bottom,0px));overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:-8% 0;background:#6d6259 url("../img/hero.webp") center/cover no-repeat;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(28,25,23,.78) 0%,rgba(28,25,23,.45) 45%,rgba(28,25,23,.18) 100%)}
+/* niebla inferior: funde el hero con el crema de la sección siguiente */
+.hero::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-6%;height:150px;z-index:1;pointer-events:none;background:radial-gradient(55% 70% at 18% 100%,rgba(248,240,235,.85),rgba(248,240,235,0) 70%),radial-gradient(50% 65% at 62% 105%,rgba(248,240,235,.8),rgba(248,240,235,0) 72%),radial-gradient(40% 55% at 92% 100%,rgba(248,240,235,.75),rgba(248,240,235,0) 70%),linear-gradient(to top,var(--bg) 0%,rgba(248,240,235,0) 55%);filter:blur(14px);will-change:transform;animation:fog 18s ease-in-out infinite alternate}
+@keyframes fog{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(3%,-4%,0)}}
 .hero .wrap{position:relative;z-index:2;width:100%}
-.hero h1{font-family:var(--serif);color:#fff;font-size:clamp(40px,6vw,74px);max-width:13ch;margin-bottom:22px;font-weight:400;line-height:1.1}
-.hero p{max-width:40ch;font-size:16px;color:rgba(255,255,255,.9);margin-bottom:36px}
-.scroll-hint{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2;width:1px;height:48px;background:rgba(255,255,255,.35);overflow:hidden}
-.scroll-hint::after{content:"";position:absolute;top:-100%;width:1px;height:100%;background:#fff;animation:drip 2.2s ease-in-out infinite}
+.hero .eyebrow{color:rgba(255,255,255,.85)}
+.hero h1{font-family:var(--serif);color:#fff;font-size:clamp(30px,5.2vw,58px);max-width:18ch;margin-bottom:14px;font-weight:400;line-height:1.12}
+.hero p{max-width:34ch;font-size:14px;line-height:1.7;color:rgba(255,255,255,.9);margin-bottom:26px}
+.hero .btn{min-height:44px;padding:12px 28px;font-size:10.5px}
+.scroll-hint{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2;width:1px;height:48px;background:rgba(107,90,60,.3);overflow:hidden}
+.scroll-hint::after{content:"";position:absolute;top:-100%;width:1px;height:100%;background:var(--gold-d);animation:drip 2.2s ease-in-out infinite}
 
 /* ---------- 8. Carta ---------- */
 .letter{padding-top:40px}
@@ -216,7 +221,7 @@ footer li a{display:inline-block;padding:6px 0}
 /* Contenido visible por defecto: el estado oculto solo aplica si hay JS */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes drip{to{top:100%}}
-.hero h1,.hero p,.hero .btn,
+.hero .eyebrow,.hero h1,.hero p,.hero .btn,
 .page-hero .eyebrow,.page-hero h1,.page-hero p{animation:rise 1s var(--ease) both}
 .hero p{animation-delay:.25s}
 .hero .btn{animation-delay:.5s}
