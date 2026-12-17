@@ -4,3 +4,7 @@ node_modules/
 *.bak*
 *.zip
 *.pdf
+
+parche_*.py
+*.bak
+.DS_Store

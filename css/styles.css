@@ -1,6 +1,7 @@
 /* ============================================================
    FERLUXURY · styles.css
    Mobile first. Breakpoints: base (móvil) · 768px · 1024px
+   Tipografía oficial: Cormorant Garamond + Montserrat
    ============================================================ */
 
 /* ---------- 1. Tokens ---------- */
@@ -18,7 +19,7 @@
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.8;color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.8;color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 ul{list-style:none}
@@ -36,12 +37,14 @@ section{padding:80px 0}
 .t-sp{font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.24em;color:var(--gold);font-size:clamp(18px,2.2vw,26px);line-height:1.5}
 .t-sc{font-family:var(--script);font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;color:var(--gold);font-size:clamp(42px,5.2vw,64px);line-height:1.12;display:block}
 .eyebrow{display:block;margin-bottom:14px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d)}
+.eyebrow.dark{color:var(--gold-d)}
 .sec-title{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);font-size:clamp(32px,5vw,48px);line-height:1.15}
 h3.sec-title{font-size:clamp(28px,3.6vw,38px);margin-bottom:16px}
 
 /* ---------- 4. Botones y enlaces ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 34px;background:var(--gold-d);color:#fff;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--gold-d);border-radius:0;cursor:pointer;transition:background .35s,color .35s;-webkit-appearance:none;appearance:none}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn.cream{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .link{position:relative;display:inline-block;padding-bottom:4px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);border-bottom:1px solid currentColor;transition:color .3s}
 .link::before{content:"";position:absolute;inset:-14px -6px} /* área táctil ≥44px */
 
@@ -105,7 +108,9 @@ nav a[aria-current="page"]::after,nav a:focus-visible::after{transform:scaleX(1)
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero .eyebrow{color:rgba(255,255,255,.85)}
 .hero h1{font-family:var(--serif);color:#fff;font-size:clamp(30px,5.2vw,58px);max-width:18ch;margin-bottom:14px;font-weight:400;line-height:1.12}
+.hero h1 .t-sc{display:inline;font-size:inherit;line-height:inherit;color:rgba(255,255,255,.95)}
 .hero p{max-width:34ch;font-size:14px;line-height:1.7;color:rgba(255,255,255,.9);margin-bottom:26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .hero .btn{min-height:44px;padding:12px 28px;font-size:10.5px}
 .scroll-hint{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:2;width:1px;height:48px;background:rgba(107,90,60,.3);overflow:hidden}
 .scroll-hint::after{content:"";position:absolute;top:-100%;width:1px;height:100%;background:var(--gold-d);animation:drip 2.2s ease-in-out infinite}
@@ -117,10 +122,16 @@ nav a[aria-current="page"]::after,nav a:focus-visible::after{transform:scaleX(1)
 .letter p{margin-bottom:20px}
 .sign{margin-top:34px}
 .sign small{display:block;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-d)}
-.sign .t-sc{margin:6px 0 4px;font-style:normal;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.3}
-.sign span{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase}
+.sign .t-sc{margin:6px 0 4px;font-style:normal;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.3;letter-spacing:0;text-transform:none}
 
-/* ---------- 9. Servicios ---------- */
+/* ---------- 9. Experiencia / valores ---------- */
+.values{background:var(--bg-2)}
+.values ul{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.values li{text-align:center;padding:0 12px}
+.values h3{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);line-height:1.5;margin-bottom:10px}
+.values p{font-size:13.5px;max-width:26ch;margin:0 auto}
+
+/* ---------- 10. Servicios ---------- */
 .services{background:var(--bg-2);padding-top:0}
 .services.no-top{padding-top:80px}
 .services .top{height:clamp(220px,34vw,380px);margin-bottom:-40px}
@@ -133,11 +144,22 @@ nav a[aria-current="page"]::after,nav a:focus-visible::after{transform:scaleX(1)
 .seal img{width:min(240px,70%);height:auto}
 .seal-ph{width:200px;height:200px;border:1px dashed var(--gold);display:grid;place-items:center;text-align:center;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);line-height:1.6;padding:20px}
 
-/* ---------- 10. Eventos ---------- */
+/* ---------- 11. Eventos ---------- */
 .events-head{margin-bottom:24px}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0;color:var(--gold)}
 .orn::before,.orn::after{content:"";width:60px;height:1px;background:currentColor;opacity:.6}
 .orn i{width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
+
+/* tarjetas de categorías del Home: 3 visibles, 4 con .four */
+.ev-cards{display:grid;gap:36px 18px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+.ev-cards article{text-align:center}
+.ev-cards .ph{aspect-ratio:4/3;margin-bottom:18px}
+.ev-cards h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,3.4vw,36px);line-height:1.15;color:var(--gold)}
+.ev-cards .card-line{max-width:26ch;margin:8px auto 0;font-size:13.5px;line-height:1.6}
+.ev-cards .card-link{margin-top:14px}
+.ev-cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev-cards.four .ph{aspect-ratio:4/5}
+.ev-cards.four h3{font-size:clamp(26px,6.4vw,32px)}
 
 .ev-row{display:grid;gap:30px;align-items:center;margin-top:56px}
 .ev-row .ph{aspect-ratio:4/3;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
@@ -155,19 +177,20 @@ h3.sec-title{margin-bottom:16px}
 .ev-more h3 .t-sc{font-size:40px}
 .ev-more p{font-size:13.5px;margin-top:10px}
 
-/* ---------- 11. Galería ---------- */
+/* ---------- 12. Galería ---------- */
 .gallery{background:var(--bg-2)}
 .mosaic{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:48px}
 .mosaic .ph{aspect-ratio:1/1;overflow:hidden}
 .mosaic .ph:first-child{grid-column:span 2;aspect-ratio:4/3}
 .mosaic .ph::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 55%,var(--bg-2) 100%);pointer-events:none}
+.portfolio .mosaic .ph::before{background:radial-gradient(ellipse at center,transparent 55%,var(--bg) 100%)}
 
-/* ---------- 12. Credenciales ---------- */
+/* ---------- 13. Credenciales ---------- */
 .cred{display:grid;gap:44px;margin-top:56px}
 .cred h3{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d);padding-bottom:14px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .cred li{padding:9px 0;font-size:14px}
 
-/* ---------- 13. Contacto y formulario ---------- */
+/* ---------- 14. Contacto y formulario ---------- */
 .contact{background:var(--bg-2)}
 .contact.solo{padding-top:132px}
 .contact.solo .contact-grid{margin-top:0}
@@ -189,7 +212,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 textarea{min-height:140px;resize:vertical}
 #msg{min-height:22px;font-size:13.5px;color:var(--gold-d)}
 
-/* ---------- 14. Páginas interiores y banner ---------- */
+/* ---------- 15. Páginas interiores y banner ---------- */
 .page-hero{position:relative;min-height:54vh;min-height:54svh;display:flex;align-items:flex-end;padding:140px 0 56px;color:#fff;overflow:hidden}
 .page-hero .bg{position:absolute;inset:0}
 .page-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(28,25,23,.62),rgba(28,25,23,.2))}
@@ -205,7 +228,7 @@ textarea{min-height:140px;resize:vertical}
 .banner h2{font-family:var(--serif);font-weight:400;color:#fff;font-size:clamp(30px,4vw,46px);line-height:1.15;margin-bottom:12px}
 .banner p{margin:0 auto 30px;color:rgba(255,255,255,.9);max-width:44ch}
 
-/* ---------- 15. Footer ---------- */
+/* ---------- 16. Footer ---------- */
 footer{position:relative;padding:70px 0 calc(28px + env(safe-area-inset-bottom,0px))}
 .fgrid{display:grid;gap:40px;grid-template-columns:1fr;padding-bottom:44px}
 footer .brand img{height:100px}
@@ -217,14 +240,14 @@ footer li a{display:inline-block;padding:6px 0}
 .footer-credit{margin-top:14px;font-size:.8rem;color:var(--body);text-align:center;width:100%}
 .footer-credit a{display:inline-block;padding:6px 2px;color:#1565C0;font-weight:600}
 
-/* ---------- 16. Animación ---------- */
+/* ---------- 17. Animación ---------- */
 /* Contenido visible por defecto: el estado oculto solo aplica si hay JS */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes drip{to{top:100%}}
-.hero .eyebrow,.hero h1,.hero p,.hero .btn,
+.hero .eyebrow,.hero h1,.hero p,.hero .hero-cta,
 .page-hero .eyebrow,.page-hero h1,.page-hero p{animation:rise 1s var(--ease) both}
 .hero p{animation-delay:.25s}
-.hero .btn{animation-delay:.5s}
+.hero .hero-cta{animation-delay:.5s}
 .page-hero p{animation-delay:.2s}
 
 .rv{transition:opacity 1s ease,transform 1s var(--ease)}
@@ -239,10 +262,13 @@ footer li a{display:inline-block;padding:6px 0}
 @media (min-width:768px){
   :root{--pad:48px}
   .t-sp{letter-spacing:.3em}
-  .hero::before{background:linear-gradient(90deg,rgba(28,25,23,.6),rgba(28,25,23,.15) 70%)}
+  .hero p{font-size:15px;max-width:38ch}
   .page-hero{padding:160px 0 72px}
   .row{grid-template-columns:1fr 1fr}
   .cred{grid-template-columns:repeat(3,1fr);gap:32px}
+  .values ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .ev-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+  .ev-cards .ph{aspect-ratio:3/4}
   .ev-more{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mosaic{grid-template-columns:repeat(4,1fr)}
   .mosaic .ph:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
@@ -274,12 +300,19 @@ footer li a{display:inline-block;padding:6px 0}
   header:not(.solid):not(.menu-open) nav a{text-shadow:0 1px 10px rgba(0,0,0,.55)}
   header.solid nav a{color:var(--ink)}
 
-  .hero h1{margin-bottom:22px}
+  .hero{padding-bottom:140px}
+  .hero::after{height:220px}
   .scroll-hint{bottom:28px}
+
+  .values ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .values li{padding:8px 26px;border-left:1px solid var(--line)}
+  .values li:first-child{border-left:0}
 
   .svc-grid{grid-template-columns:1.2fr .8fr;gap:80px}
   .contact-grid{grid-template-columns:.8fr 1.2fr;gap:90px}
   .cred{gap:56px}
+
+  .ev-cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 
   .ev-row{grid-template-columns:1.15fr .85fr;gap:0;margin-top:30px}
   .ev-row.flip{grid-template-columns:.85fr 1.15fr}
@@ -293,6 +326,7 @@ footer li a{display:inline-block;padding:6px 0}
   .ev-row.flip .lede{margin-left:auto}
 
   .ev-more{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ev-more.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-left:auto;margin-right:auto}
   .ev-more h3 .t-sc{font-size:clamp(34px,3.1vw,40px)}
   .ev-more p{font-size:13px}
 
@@ -307,6 +341,7 @@ footer li a{display:inline-block;padding:6px 0}
 @media (hover:hover){
   .btn:hover{background:transparent;color:var(--gold-d)}
   .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .btn.cream:hover{background:transparent;color:#fff;border-color:#fff}
   .link:hover{color:var(--ink)}
   nav a:hover::after{transform:scaleX(1)}
   .info a:hover,footer li a:hover{color:var(--gold-d)}
@@ -325,3 +360,29 @@ footer li a{display:inline-block;padding:6px 0}
   .rv{opacity:1!important;transform:none!important}
   .scroll-hint{display:none}
 }
+
+/* === PARCHE HOME v9 === */
+/* Foto del Hero sin velo; el difuminado inferior (.hero::after) se conserva */
+.hero::before{content:none}
+body:has(.hero) header:not(.solid)::before{opacity:.4}
+.hero .eyebrow,.hero h1,.hero p{text-shadow:0 1px 3px rgba(28,25,23,.75),0 0 24px rgba(28,25,23,.65)}
+
+/* Botón principal del Hero: crema, sin borde */
+.hero .btn.cream{background:#F8F0EB;color:#3B3532;border:0}
+@media (hover:hover){.hero .btn.cream:hover{background:#fff;color:#3B3532}}
+
+/* Sección Showroom */
+.showroom{background:var(--bg-2)}
+.showroom .ev-row{margin-top:0}
+
+/* === PARCHE HERO v10 === */
+.hero{text-align:center}
+.hero::before{content:"";background:rgba(28,25,23,.25)}
+.hero .eyebrow{margin-bottom:20px}
+.hero h1{font-weight:500;font-size:43px;line-height:1.05;color:#F8F0EB;max-width:none;margin:0 auto 24px}
+.hero h1 .t-sc{display:block;font-style:italic;font-weight:500;line-height:1.05;color:#DCC9A7}
+.hero p{font-weight:400;font-size:14px;line-height:1.6;max-width:34ch;margin:0 auto 34px}
+.hero-cta{justify-content:center}
+.hero .btn.cream{background:#6B5A3C;color:#F8F0EB;border:0}
+@media (min-width:768px){.hero h1{font-size:68px}}
+@media (hover:hover){.hero .btn.cream:hover{background:#7d6a48;color:#F8F0EB}}
