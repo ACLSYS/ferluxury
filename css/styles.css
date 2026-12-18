@@ -386,3 +386,14 @@ body:has(.hero) header:not(.solid)::before{opacity:.4}
 .hero .btn.cream{background:#6B5A3C;color:#F8F0EB;border:0}
 @media (min-width:768px){.hero h1{font-size:68px}}
 @media (hover:hover){.hero .btn.cream:hover{background:#7d6a48;color:#F8F0EB}}
+
+/* === PARCHE HERO MOVIL v11 === */
+/* Solo móvil: texto compacto y abajo, foto libre */
+@media (max-width:767px){
+  .hero{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+  .hero-bg{inset:-14% 0 -2%}
+  .hero .eyebrow{font-size:10px;margin-bottom:10px}
+  .hero h1{font-size:clamp(28px,8.2vw,34px);margin-bottom:12px}
+  .hero p{margin-bottom:20px}
+  .scroll-hint{display:none}
+}
