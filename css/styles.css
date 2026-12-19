@@ -407,3 +407,81 @@ img.letter-photo{object-fit:cover;object-position:center 30%}
 /* Introducción ya no va pegada al Hero: el espacio lo da la sección anterior */
 .letter{padding-top:0}
 @media (min-width:1024px){.letter{padding-top:0}}
+
+/* === PARCHE EVENTOS v14 === */
+/* ---- Hero de Eventos ---- */
+.page-hero{min-height:64vh;min-height:64svh}
+.page-hero h1{max-width:16ch}
+.page-hero .btn{margin-top:26px;background:#6B5A3C;color:#F8F0EB;border:0}
+@media (hover:hover){.page-hero .btn:hover{background:#7d6a48;color:#F8F0EB}}
+
+/* ---- Pie de foto compartido (Bodas y Showroom) ---- */
+.ev-k{display:block;margin-bottom:2px;font-size:10.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d)}
+.bd figure,.sr-grid figure{margin:0}
+.bd h3,.sr-grid h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,7vw,36px);line-height:1.1;color:var(--gold)}
+.bd p,.sr-grid p{margin-top:6px;max-width:34ch;font-size:13.5px;line-height:1.6}
+
+/* ---- Bodas: composición asimétrica ---- */
+.bd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px;margin-top:48px}
+.bd .ph{margin-bottom:14px;aspect-ratio:3/4}
+.bd .d,.bd .pa,.bd .l{grid-column:span 2}
+.bd .d .ph{aspect-ratio:4/5}
+.bd .pa .ph,.bd .l .ph{aspect-ratio:4/3}
+
+/* ---- XV años: imagen a sangre sobre fondo alterno ---- */
+.xv{background:var(--bg-2);padding:0 0 80px}
+.xv-ph{width:100%;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.xv-ph::after{display:none}
+.xv-txt{margin-top:-20px;padding:0 var(--pad);text-align:center}
+.xv-txt .lede{margin-left:auto;margin-right:auto}
+.close{margin-top:26px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(22px,5.6vw,28px);line-height:1.3;color:var(--gold)}
+
+/* ---- Eventos especiales: fondo oscuro ---- */
+.esp{background:#3B3532;color:rgba(248,240,235,.88)}
+.esp-grid{display:grid;gap:44px}
+.esp .eyebrow{color:#DCC9A7}
+.esp .sec-title,.esp .close{color:#DCC9A7}
+.esp .lede{color:rgba(248,240,235,.88)}
+.esp-ph{aspect-ratio:4/3}
+
+/* ---- Showroom ---- */
+.sr-grid{display:grid;gap:44px;grid-template-columns:minmax(0,1fr);margin-top:48px}
+.sr-grid .ph{aspect-ratio:3/4;margin-bottom:14px}
+.sr-2{width:86%;margin-left:auto}
+
+/* ---- Tablet ---- */
+@media (min-width:768px){
+  .bd{gap:48px 24px}
+  .sr-grid{max-width:860px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .sr-2{width:100%;margin-top:96px}
+}
+
+/* ---- Escritorio ---- */
+@media (min-width:1024px){
+  .page-hero{min-height:72vh}
+  .bd{grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px;margin-top:72px;align-items:start}
+  .bd .ph{margin-bottom:20px}
+  .bd .d{grid-column:1/8}.bd .d .ph{aspect-ratio:4/3}
+  .bd .p{grid-column:9/13;margin-top:96px}
+  .bd .j{grid-column:2/6}
+  .bd .pa{grid-column:7/13;margin-top:72px}.bd .pa .ph{aspect-ratio:4/3}
+  .bd .l{grid-column:1/13}.bd .l .ph{aspect-ratio:21/9}
+  .bd .l figcaption{text-align:center}.bd .l p{margin-left:auto;margin-right:auto}
+
+  .xv{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:0}
+  .xv-ph{aspect-ratio:auto;min-height:760px;height:100%;-webkit-mask-image:linear-gradient(to right,#000 80%,transparent 100%);mask-image:linear-gradient(to right,#000 80%,transparent 100%)}
+  .xv-txt{margin:0;padding:0 max(48px,8vw) 0 24px;text-align:left}
+  .xv-txt .lede{margin-left:0}
+
+  .esp-grid{grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .esp-ph{aspect-ratio:5/4}
+}
+
+/* === PARCHE EVENTOS v15 === */
+/* Bodas con 4 categorías: la de lujo comparte fila con jardín en escritorio */
+@media (min-width:1024px){
+  .bd .l{grid-column:6/13;margin-top:72px}
+  .bd .l .ph{aspect-ratio:4/3}
+  .bd .l figcaption{text-align:left}
+  .bd .l p{margin-left:0;margin-right:0}
+}
