@@ -400,3 +400,10 @@ body:has(.hero) header:not(.solid)::before{opacity:.4}
 
 /* foto de Fernando */
 img.letter-photo{object-fit:cover;object-position:center 30%}
+
+/* === PARCHE ORDEN HOME v13 === */
+/* Showroom en fondo crema (la Experiencia, justo arriba, usa el tono alterno) */
+.showroom{background:var(--bg)}
+/* Introducción ya no va pegada al Hero: el espacio lo da la sección anterior */
+.letter{padding-top:0}
+@media (min-width:1024px){.letter{padding-top:0}}
