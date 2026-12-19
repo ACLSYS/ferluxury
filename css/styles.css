@@ -485,3 +485,21 @@ img.letter-photo{object-fit:cover;object-position:center 30%}
   .bd .l figcaption{text-align:left}
   .bd .l p{margin-left:0;margin-right:0}
 }
+
+/* === PARCHE EVENTOS HERO v16 === */
+.page-hero img.bg{width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* === PARCHE EVENTOS HERO TEXTO v17 === */
+/* Móvil primero: mismas medidas que el Hero del Home */
+.page-hero{text-align:center}
+.page-hero .eyebrow{font-size:10px;margin-bottom:10px}
+.page-hero h1{max-width:none;margin:0 auto 12px;font-weight:500;font-size:clamp(28px,8.2vw,34px);line-height:1.05;color:#F8F0EB}
+.page-hero h1 .t-sc{display:block;margin:0;font-size:inherit;font-weight:500;font-style:italic;line-height:1.05;color:#DCC9A7}
+.page-hero p{max-width:34ch;margin:0 auto;font-weight:400;font-size:14px;line-height:1.6}
+.page-hero .btn{margin-top:22px}
+.page-hero .eyebrow,.page-hero h1,.page-hero p{text-shadow:0 1px 3px rgba(28,25,23,.75),0 0 24px rgba(28,25,23,.65)}
+@media (min-width:768px){
+  .page-hero .eyebrow{font-size:11px}
+  .page-hero h1{font-size:clamp(44px,7vw,68px)}
+  .page-hero p{font-size:15px;max-width:38ch}
+}
