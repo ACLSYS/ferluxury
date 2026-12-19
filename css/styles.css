@@ -397,3 +397,6 @@ body:has(.hero) header:not(.solid)::before{opacity:.4}
   .hero p{margin-bottom:20px}
   .scroll-hint{display:none}
 }
+
+/* foto de Fernando */
+img.letter-photo{object-fit:cover;object-position:center 30%}
