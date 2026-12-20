@@ -503,3 +503,14 @@ img.letter-photo{object-fit:cover;object-position:center 30%}
   .page-hero h1{font-size:clamp(44px,7vw,68px)}
   .page-hero p{font-size:15px;max-width:38ch}
 }
+
+/* === PARCHE EVENTOS VELO v18 === */
+/* La foto manda: velo mínimo; la legibilidad la da la sombra del texto */
+.page-hero::before{background:rgba(28,25,23,.12)}
+
+/* === PARCHE EVENTOS FOTOS v19 === */
+/* Fotos reales dentro de los contenedores .ph (el color queda de respaldo si una foto no carga) */
+.ph.has-img::after{display:none}
+.ph.has-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* Galería: sin difuminado en las esquinas, la foto se ve completa */
+.mosaic .ph.has-img::before{display:none}
