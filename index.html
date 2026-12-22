@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fernando González | Wedding & Event Planner en Cozumel</title>
-<meta name="description" content="Planeación y diseño de bodas y XV años en Cozumel y la Riviera Maya, con atención personalizada y coordinación de principio a fin.">
-<meta property="og:title" content="Fernando González | Wedding & Event Planner en Cozumel">
-<meta property="og:description" content="Planeación y diseño de bodas y XV años en Cozumel y la Riviera Maya, con atención personalizada y coordinación de principio a fin.">
+<title>Fernando González | Luxury Wedding &amp; Event Planner</title>
+<meta name="description" content="Planeación integral de bodas, XV años y celebraciones especiales. Atención personalizada, coordinación profesional y cuidado de cada detalle.">
+<meta property="og:title" content="Fernando González | Luxury Wedding &amp; Event Planner">
+<meta property="og:description" content="Planeación integral de bodas, XV años y celebraciones especiales. Atención personalizada, coordinación profesional y cuidado de cada detalle.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://TU-DOMINIO.com/">
 <meta property="og:url" content="https://TU-DOMINIO.com/">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=24">
 <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -78,58 +78,122 @@
 
 <main>
 
+<!-- [DEV] ORDEN DEL HOME (brief vigente): Hero > Introducción breve > Eventos (3 tarjetas) > Eventos especiales > Portafolio > Experiencia > CTA final > Footer.
+     Testimonios ocultos. Footer sin cambios (global).
+     Reglas: mobile first (360, 390, 430 px), tipografías oficiales Cormorant Garamond + Montserrat, sin nuevas familias.
+     No modificar eventos.html, servicios.html ni contacto.html desde esta página.
+     Anchors del Home: #inicio #nosotros #eventos #especiales #galeria #experiencia. (#showroom ya no existe en el Home.) -->
+
+<!-- [DEV] 01 HERO (sin cambios). Foto de fondo: img/hero.webp (CSS .hero-bg). Un solo CTA a contacto.html.
+     Texto centrado, Cormorant 500 + línea cursiva #DCC9A7. Valores móviles en styles.css (PARCHE HERO MOVIL).
+     No volver a poner overlay oscuro fuerte: el cliente quiere la foto viva. El difuminado inferior es .hero::after. -->
 <!-- HERO -->
 <section class="hero" id="inicio">
   <div class="hero-bg" id="heroBg"></div>
   <div class="wrap">
     <small class="eyebrow" data-key="HOME.HERO.ETIQUETA">Wedding &amp; Event Planner</small>
     <h1 data-key="HOME.HERO.TITULO">Cada historia merece ser contada <span class="t-sc">con lujo y elegancia.</span></h1>
-    <p data-key="HOME.HERO.DESCRIPCION">Diseñamos y organizamos celebraciones a partir de tu visión.</p>
+    <p data-key="HOME.HERO.DESCRIPCION">Planeación y organización integral de celebraciones, con una visión personalizada y atención en cada detalle.</p>
     <div class="hero-cta">
-      <a href="contacto.html" class="btn cream" data-key="HOME.HERO.CTA_PRINCIPAL">Cotiza tu evento</a>
+      <a href="contacto.html" class="btn cream" data-key="HOME.HERO.CTA_PRINCIPAL">Solicitar una consulta</a>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </section>
 
+<!-- [DEV] 02 INTRODUCCIÓN BREVE (justo después del Hero). Diseño de tarjeta: foto con marco dorado, eyebrow, línea,
+     título, dos párrafos y firma con cargo. Mobile first: marco máx. 340px, centrado.
+     Clases: .letter.intro, .intro-frame, .intro-photo, .intro-rule, .sign-role (styles.css, bloque PARCHE INTRO FERNANDO v22).
+     Foto: img/fernando.webp, recorte cuadrado con object-fit; ajustar object-position si el rostro no queda bien.
+     Ideal: foto cuadrada o vertical (mín. 1000 px de lado, .webp) para no recortar.
+     Copy: texto en primera persona (voz de Fernando), 21 dic. Claves HOME.INTRO.* y TEXTO_1 y TEXTO_2. Validar con Fernando antes de publicar. Cargo igual al eyebrow del Hero.
+     PENDIENTE: trayectoria y biografía [CONFIRMAR]. No publicar hasta validación de Fernando. -->
+<!-- INTRO -->
+<section class="letter intro" id="nosotros">
+  <div class="wrap">
+    <div class="inner rv">
+      <figure class="intro-frame">
+        <img class="intro-photo" src="img/fernando.webp" alt="Fernando González" width="1520" height="855" loading="lazy" decoding="async">
+      </figure>
+      <small class="eyebrow dark" data-key="HOME.INTRO.ETIQUETA">Mi forma de entender cada celebración</small>
+      <span class="intro-rule" aria-hidden="true"></span>
+      <h2 class="t-sp" data-key="HOME.INTRO.TITULO">Cada historia merece <span class="t-sc">ser vivida a su manera.</span></h2>
+      <p class="intro-p" data-key="HOME.INTRO.TEXTO_1">Para mí, cada celebración comienza con una ilusión, una idea y una forma especial de imaginar ese momento. Me gusta conocer tu historia, escuchar lo que sueñas y entender qué hace único ese día para ti.</p>
+      <p class="intro-p" data-key="HOME.INTRO.TEXTO_2">A partir de ahí, pongo mi experiencia, dedicación y atención en cada detalle para dar forma a esa visión y convertirla en una celebración que realmente te represente.</p>
+      <!-- HOME.INTRO.TRAYECTORIA: [CONFIRMAR BIOGRAFIA Y TRAYECTORIA] - no publicar hasta confirmar -->
+      <div class="sign">
+        <span class="t-sc" data-key="HOME.INTRO.FIRMA">Fernando González</span>
+        <small class="sign-role" data-key="HOME.INTRO.CARGO">Wedding &amp; Event Planner</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [DEV] 03 EVENTOS: 3 tarjetas = Bodas | XV años | Showroom (mismo componente .ev-cards, sin cambios de diseño).
+     Enlaces: eventos.html#bodas, #xv, #colecciones (deben existir en eventos.html).
+     Fotos de las tarjetas: aún recuadros .ph con data-label. Formato sugerido 3:4, .webp.
+     Showroom: modalidad de venta/renta/citas [CONFIRMAR] antes de añadir detalles. -->
 <!-- EVENTOS: 3 tarjetas -->
 <section id="eventos">
   <div class="wrap">
     <div class="events-head center rv">
-      <small class="eyebrow dark" data-key="HOME.EVENTOS.ETIQUETA">Celebraciones</small>
-      <h2 class="t-sp" data-key="HOME.EVENTOS.TITULO">Cada celebración, <span class="t-sc" style="margin-top:6px">a tu medida.</span></h2>
+      <small class="eyebrow dark" data-key="HOME.EVENTOS.ETIQUETA">Lo que nos inspira</small>
+      <h2 class="t-sp" data-key="HOME.EVENTOS.TITULO">Cada evento, <span class="t-sc" style="margin-top:6px">una visión única.</span></h2>
     </div>
     <div class="ev-cards">
       <article class="rv">
         <div class="ph sea fade-b" data-label="Foto · Bodas"></div>
         <h3 data-key="HOME.EVENTOS.CATEGORIA_1">Bodas</h3>
-        <p class="card-line" data-key="HOME.EVENTOS.LINEA_1">Planeación y coordinación de tu boda, de la idea al día del evento.</p>
+        <p class="card-line" data-key="HOME.EVENTOS.LINEA_1">Planeación integral de bodas, desde la concepción de la celebración hasta la coordinación de cada detalle.</p>
         <p class="card-link"><a class="link" href="eventos.html#bodas" data-key="HOME.EVENTOS.ENLACE_1">Ver bodas</a></p>
       </article>
       <article class="rv">
         <div class="ph rose fade-b" data-label="Foto · XV años"></div>
         <h3 data-key="HOME.EVENTOS.CATEGORIA_2">XV años</h3>
-        <p class="card-line" data-key="HOME.EVENTOS.LINEA_2">Una celebración que refleja la personalidad de la quinceañera.</p>
+        <p class="card-line" data-key="HOME.EVENTOS.LINEA_2">Celebraciones cuidadosamente planeadas para reflejar la personalidad, el estilo y la visión de cada quinceañera.</p>
         <p class="card-link"><a class="link" href="eventos.html#xv" data-key="HOME.EVENTOS.ENLACE_2">Ver XV años</a></p>
       </article>
       <article class="rv">
-        <div class="ph night fade-b" data-label="Foto · Eventos especiales"></div>
-        <h3 data-key="HOME.EVENTOS.CATEGORIA_3">Eventos especiales</h3>
-        <p class="card-line" data-key="HOME.EVENTOS.LINEA_3">Celebraciones únicas, diseñadas y organizadas a partir de tu visión y estilo.</p>
-        <p class="card-link"><a class="link" href="eventos.html#eventos-especiales" data-key="HOME.EVENTOS.ENLACE_3">Ver eventos especiales</a></p>
+        <div class="ph gold fade-b" data-label="Foto · Showroom"></div>
+        <h3 data-key="HOME.EVENTOS.CATEGORIA_3">Showroom</h3>
+        <p class="card-line" data-key="HOME.EVENTOS.LINEA_3">Una selección de vestidos de novia y XV años para acompañar uno de los momentos más especiales.</p>
+        <p class="card-link"><a class="link" href="eventos.html#colecciones" data-key="HOME.EVENTOS.ENLACE_3">Descubrir colecciones</a></p>
       </article>
     </div>
-    <div class="center rv" style="margin-top:56px"><a class="btn" href="eventos.html" data-key="HOME.EVENTOS.CTA">Descubrir eventos</a></div>
+    <div class="center rv" style="margin-top:56px"><a class="btn" href="eventos.html" data-key="HOME.EVENTOS.CTA">Conocer celebraciones</a></div>
   </div>
 </section>
 
+<!-- [DEV] 04 EVENTOS ESPECIALES (ocupa el lugar de la antigua sección Showroom; mismo patrón .ev-row).
+     Sale de las tarjetas pero se destaca aquí, antes del portafolio.
+     Foto: img/eventos-especiales.webp con .has-img (estilos de parche_eventos_fotos).
+     Fondo alterno (variable bg-2) con .esp-home. data-key HOME.ESPECIALES.*; las claves HOME.SHOWROOM.* ya no se usan en el Home.
+     Copy: no enumerar tipos de evento sin confirmación de Fernando. Ancla destino: eventos.html#eventos-especiales. -->
+<!-- EVENTOS ESPECIALES -->
+<section class="esp-home" id="especiales">
+  <div class="wrap">
+    <div class="ev-row rv">
+      <div class="ph night fade-r has-img"><img src="img/eventos-especiales.webp" alt="Evento especial" width="1200" height="896" loading="lazy" decoding="async"></div>
+      <div class="txt">
+        <small class="eyebrow dark" data-key="HOME.ESPECIALES.ETIQUETA">Celebraciones y producciones</small>
+        <h2 class="t-sp" data-key="HOME.ESPECIALES.TITULO">Eventos <span class="t-sc" style="margin-top:6px">especiales.</span></h2>
+        <p class="lede" style="margin-top:22px" data-key="HOME.ESPECIALES.DESCRIPCION">Desde celebraciones familiares hasta eventos sociales y corporativos, desarrollamos propuestas personalizadas que integran concepto, organización y coordinación, de acuerdo con la naturaleza y dimensión de cada proyecto.</p>
+        <p style="margin-top:26px"><a class="link" href="eventos.html#eventos-especiales" data-key="HOME.ESPECIALES.ENLACE">Conocer más</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [DEV] 05 PORTAFOLIO (movido después de Eventos especiales). Mosaico de 5 fotos y enlace a eventos.html#galeria.
+     Fotos: aún recuadros .ph. Usar solo fotografías reales, autorizadas y sin marca de agua; no repetir las de otras secciones.
+     Para poner foto: <div class="ph sea has-img"><img src=... alt=... width height loading=lazy></div>. -->
 <!-- PORTAFOLIO -->
 <section class="portfolio" id="galeria">
   <div class="wrap">
     <div class="center rv">
-      <small class="eyebrow dark" data-key="HOME.PORTAFOLIO.ETIQUETA">Nuestro trabajo</small>
-      <h2 class="t-sp" data-key="HOME.PORTAFOLIO.TITULO">Celebraciones <span class="t-sc" style="margin-top:6px">que hablan por sí mismas.</span></h2>
-      <p class="lede" style="margin-top:20px" data-key="HOME.PORTAFOLIO.DESCRIPCION">Una selección de momentos y espacios de las celebraciones que hemos organizado.</p>
+      <small class="eyebrow dark" data-key="HOME.PORTAFOLIO.ETIQUETA">Portafolio</small>
+      <h2 class="t-sp" data-key="HOME.PORTAFOLIO.TITULO">Una visión que se refleja <span class="t-sc" style="margin-top:6px">en cada detalle.</span></h2>
+      <p class="lede" style="margin-top:20px" data-key="HOME.PORTAFOLIO.DESCRIPCION">Cada celebración representa un proyecto distinto. Descubre una selección de espacios, ambientaciones y momentos de los eventos que hemos realizado.</p>
     </div>
     <div class="mosaic rv">
       <div class="ph sea" data-label="Foto · beso en la playa"></div>
@@ -138,56 +202,34 @@
       <div class="ph rose" data-label="Foto · detalle floral"></div>
       <div class="ph night" data-label="Foto · luces"></div>
     </div>
-    <div class="center rv" style="margin-top:48px"><a class="link" href="eventos.html#galeria" data-key="HOME.PORTAFOLIO.CTA">Ver galería</a></div>
+    <div class="center rv" style="margin-top:48px"><a class="link" href="eventos.html#galeria" data-key="HOME.PORTAFOLIO.CTA">Explorar portafolio</a></div>
     <!-- Usar solo fotografias reales y autorizadas -->
   </div>
 </section>
 
+<!-- [DEV] 06 EXPERIENCIA: proceso en 4 etapas (antes, organización, durante, después). Mantiene .values con fondo alterno.
+     Claves HOME.EXPERIENCIA.*; cada etapa lleva PASO_n (etiqueta), BENEFICIO_n (título) y BENEFICIO_n_TEXTO.
+     [CONFIRMAR] con Fernando: la etapa 04 (desmontaje y entrega del venue) antes de publicar. -->
 <!-- EXPERIENCIA -->
 <section class="values" id="experiencia">
   <div class="wrap">
     <div class="center rv">
-      <small class="eyebrow dark" data-key="HOME.EXPERIENCIA.ETIQUETA">Tranquilidad para ti</small>
-      <h2 class="t-sp" data-key="HOME.EXPERIENCIA.TITULO">Disfruta tu celebración, <span class="t-sc" style="margin-top:6px">nosotros cuidamos la organización.</span></h2>
-      <p class="lede" style="margin-top:22px" data-key="HOME.EXPERIENCIA.DESCRIPCION">Desde la planeación inicial hasta la coordinación del evento, cada etapa se trabaja con atención y criterio para ofrecerte una experiencia organizada y sin preocupaciones innecesarias.</p>
+      <small class="eyebrow dark" data-key="HOME.EXPERIENCIA.ETIQUETA">Planeación y coordinación integral</small>
+      <h2 class="t-sp" data-key="HOME.EXPERIENCIA.TITULO">Disfruta tu celebración, <span class="t-sc" style="margin-top:6px">nosotros nos encargamos de organizarla.</span></h2>
+      <p class="lede" style="margin-top:22px" data-key="HOME.EXPERIENCIA.DESCRIPCION">Desde la primera reunión hasta el cierre del evento, ofrecemos atención integral y personalizada. Acompañamos cada etapa de la planificación y coordinamos todos los detalles para que puedas disfrutar de tu celebración con tranquilidad.</p>
     </div>
     <ul style="margin-top:56px">
-      <li class="rv"><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_1">Planeación personalizada</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_1_TEXTO">Tu evento se diseña a partir de tu idea y de tu estilo.</p></li>
-      <li class="rv"><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_2">Coordinación de proveedores</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_2_TEXTO">Un solo contacto para organizar todo lo que tu evento necesita.</p></li>
-      <li class="rv"><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_3">Atención a cada detalle</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_3_TEXTO">Se revisa cada elemento para que todo encaje como lo imaginaste.</p></li>
-      <li class="rv"><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_4">Supervisión del evento</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_4_TEXTO">El día de tu celebración coordinamos que todo ocurra según lo planeado.</p></li>
+      <li class="rv"><span class="step" data-key="HOME.EXPERIENCIA.PASO_1">01 · Antes del evento</span><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_1">Planeación y atención personalizada</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_1_TEXTO">Te acompañamos desde la primera reunión, conociendo tus expectativas y dando forma a cada aspecto de tu celebración.</p></li>
+      <li class="rv"><span class="step" data-key="HOME.EXPERIENCIA.PASO_2">02 · Organización</span><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_2">Coordinación de proveedores</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_2_TEXTO">Revisamos y coordinamos los servicios y proveedores involucrados, cuidando la calidad y la correcta integración de cada elemento.</p></li>
+      <li class="rv"><span class="step" data-key="HOME.EXPERIENCIA.PASO_3">03 · Durante el evento</span><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_3">Coordinación y supervisión</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_3_TEXTO">Nos encargamos de coordinar y supervisar cada detalle durante el desarrollo del evento, procurando que todo transcurra conforme a lo planeado.</p></li>
+      <li class="rv"><span class="step" data-key="HOME.EXPERIENCIA.PASO_4">04 · Después del evento</span><h3 data-key="HOME.EXPERIENCIA.BENEFICIO_4">Desmontaje y entrega del venue</h3><p data-key="HOME.EXPERIENCIA.BENEFICIO_4_TEXTO">Supervisamos el desmontaje total de manera organizada y nos encargamos de entregar el venue en condiciones óptimas.</p></li>
     </ul>
   </div>
 </section>
 
-<!-- SHOWROOM -->
-<section class="showroom" id="showroom">
-  <div class="wrap">
-    <div class="ev-row rv">
-      <div class="ph gold fade-r" data-label="Foto · Showroom"></div>
-      <div class="txt">
-        <small class="eyebrow dark" data-key="HOME.SHOWROOM.ETIQUETA">Showroom</small>
-        <h2 class="t-sp" data-key="HOME.SHOWROOM.TITULO">Vestidos <span class="t-sc" style="margin-top:6px">de novia y XV años.</span></h2>
-        <p style="margin-top:26px"><a class="link" href="eventos.html#colecciones" data-key="HOME.SHOWROOM.ENLACE">Ver showroom</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INTRO -->
-<section class="letter" id="nosotros">
-  <div class="wrap">
-    <div class="inner rv">
-      <img class="letter-photo" src="img/fernando.webp" alt="Fernando González" width="1520" height="855" loading="lazy" decoding="async">
-      <small class="eyebrow dark" data-key="HOME.INTRO.ETIQUETA">Una experiencia personalizada</small>
-      <h2 class="t-sp" data-key="HOME.INTRO.TITULO">Cada celebración tiene <span class="t-sc" style="margin-top:6px">su propia historia.</span></h2>
-      <p style="margin-top:26px" data-key="HOME.INTRO.TEXTO">Detrás de cada evento hay una ilusión y una forma única de celebrar. Nuestro trabajo es convertir esas ideas en una experiencia cuidadosamente organizada, donde todo tenga sentido y refleje lo que realmente deseas.</p>
-      <!-- HOME.INTRO.TRAYECTORIA: [CONFIRMAR BIOGRAFIA Y TRAYECTORIA] - no publicar hasta confirmar -->
-      <div class="sign"><span class="t-sc" data-key="HOME.INTRO.FIRMA">Fernando González</span></div>
-    </div>
-  </div>
-</section>
-
+<!-- [DEV] 07 CTA FINAL (sin cambios). Foto de fondo: recuadro .ph pendiente (ambiente de montaje).
+     TESTIMONIOS: OCULTOS, no deben mostrarse hasta tener testimonios reales y autorizados.
+     No añadir testimonios ficticios. Para activarlos, crear la sección antes del CTA FINAL con las claves de abajo. -->
 <!-- TESTIMONIOS: [CONFIRMAR TESTIMONIOS] - seccion oculta hasta tener testimonios reales y autorizados.
      HOME.TESTIMONIOS.ETIQUETA: Experiencias
      HOME.TESTIMONIOS.TITULO: Lo que cuentan quienes ya celebraron con nosotros -->
@@ -196,8 +238,8 @@
 <section class="banner" aria-label="Solicitar información">
   <div class="ph gold" data-label="Foto · ambiente de montaje"></div>
   <div class="wrap rv">
-    <h2 data-key="HOME.CTA.TITULO">Hablemos de tu próxima celebración.</h2>
-    <p data-key="HOME.CTA.DESCRIPCION">Cuéntanos qué tienes en mente. Nos encantará conocer tu idea y explorar cómo hacerla realidad.</p>
+    <h2 data-key="HOME.CTA.TITULO">Hablemos de lo que tienes en mente.</h2>
+    <p data-key="HOME.CTA.DESCRIPCION">Cada proyecto comienza con una conversación. Cuéntanos qué deseas realizar y conversemos sobre cómo podemos acompañarte en su planeación y organización.</p>
     <a href="contacto.html" class="btn ghost" data-key="HOME.CTA.BOTON">Solicitar información</a>
   </div>
 </section>
@@ -210,7 +252,7 @@
       <div>
         <a href="index.html" class="brand"><img src="img/logo.png" alt="Fernando González Luxury Wedding & Event Planner"
            onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-ph',innerHTML:'Logo<br>img/logo.png'}))"></a>
-        <p class="tag" data-key="FOOTER.LEMA">Porque cada historia merece ser contada con lujo y elegancia</p>
+        <p class="tag" data-key="FOOTER.LEMA">Porque cada historia merece ser contada con lujo y elegancia.</p>
       </div>
       <div><h4>Navegación</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
       <div><h4>Eventos</h4><ul><li><a href="eventos.html#bodas">Bodas</a></li><li><a href="eventos.html#xv">XV años</a></li><li><a href="eventos.html#colecciones">Showroom</a></li></ul></div>
