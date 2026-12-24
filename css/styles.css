@@ -779,3 +779,9 @@ footer li a{display:inline-block;padding:6px 0}
   .royal{transform:none}
   .royal path{stroke-dashoffset:0}
 }
+@media (prefers-reduced-motion:no-preference){ @view-transition{navigation:auto} }
+#top{view-transition-name:cabecera}
+::view-transition-old(root){animation:salida .45s ease both}
+::view-transition-new(root){animation:entrada .9s ease .15s both}
+@keyframes salida{to{opacity:0}}
+@keyframes entrada{from{opacity:0}}
