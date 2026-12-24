@@ -32,7 +32,7 @@ class Page(HTMLParser):
         if t=="a" and a.get("href"):
             s.hrefs.append(a["href"])
             if s.in_footer and a["href"].startswith("https://aclsys.net") and a.get("rel","").find("noopener")>=0: s.credit=True
-        if t=="img" and not a.get("alt"): s.imgs_no_alt+=1
+        if t=="img" and a.get("alt") is None: s.imgs_no_alt+=1
     def handle_endtag(s,t):
         if t=="title": s.in_title=False
         if t=="script" and s.in_ld: s.in_ld=False; s.ld.append(s.buf)
