@@ -339,6 +339,7 @@ img.letter-photo{object-fit:cover;object-position:center 30%}
   .values li{padding:8px 26px;border-left:1px solid var(--line)}
   .values li:first-child{border-left:0}
 }
+@media (min-width:768px){ #experiencia ul{grid-template-columns:repeat(3,minmax(0,1fr))} }
 
 .services{background:var(--bg-2);padding-top:0}
 .services.no-top{padding-top:80px}
