@@ -599,7 +599,7 @@ footer li a{display:inline-block;padding:6px 0}
 .page-eventos .e-esp .eyebrow,
 .page-eventos .e-esp .sec-title,
 .page-eventos .e-esp .close{color:#dcc9a7}
-.page-eventos .e-tipos{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:28px;line-height:1.8}
+.page-eventos .e-tipos{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.8}
 .page-eventos .e-extra{width:78%;aspect-ratio:1/1;margin:32px 0 0 auto}       /* foto chica */
 
 /* Eventos especiales: contenido centrado */
