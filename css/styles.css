@@ -618,6 +618,39 @@ footer li a{display:inline-block;padding:6px 0}
 .page-eventos .orn i{display:block;width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
 .page-eventos .e-esp .orn{color:#dcc9a7}
 
+/* Encabezado centrado: etiqueta con líneas, título, ornamento y texto */
+.page-eventos .e-head{max-width:1000px;margin:0 auto 40px;text-align:center}
+.page-eventos .e-head .eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:18px}
+.page-eventos .e-head .eyebrow::before,.page-eventos .e-head .eyebrow::after{content:"";width:48px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.page-eventos .e-head .eyebrow::after{transform:scaleX(-1)}
+.page-eventos .e-head .sec-title{text-wrap:balance}
+.page-eventos .e-head .orn{justify-content:center;margin-top:22px}
+.page-eventos .e-head .orn::before,.page-eventos .e-head .orn::after{opacity:1;background:linear-gradient(to right,transparent,var(--gold))}
+.page-eventos .e-head .orn::after{transform:scaleX(-1)}
+.page-eventos .e-head .orn i{width:11px;height:11px}
+.page-eventos .e-head .lede{max-width:60ch;margin:20px auto 0;text-wrap:pretty}
+@media (min-width:768px){
+  .page-eventos .e-head{margin-bottom:56px}
+  .page-eventos .e-head .eyebrow{gap:30px;margin-bottom:28px}
+  .page-eventos .e-head .eyebrow::before,.page-eventos .e-head .eyebrow::after{width:170px}
+  .page-eventos .e-head .orn{gap:24px;margin-top:30px}
+  .page-eventos .e-head .orn::before,.page-eventos .e-head .orn::after{width:116px}
+  .page-eventos .e-head .lede{margin-top:28px}
+}
+
+/* Tarjetas de bodas: ornamento, título, texto, ornamento */
+.page-eventos .e-bodas>figure{grid-column:1/-1}
+.page-eventos .e-bodas figcaption{text-align:center}
+.page-eventos .e-bodas figcaption .orn{justify-content:center;margin:20px 0 0}
+.page-eventos .e-bodas figcaption h3{margin-top:14px}
+.page-eventos .e-bodas figcaption p{margin:6px auto 0}
+.page-eventos .e-bodas figcaption.anim>*{opacity:0}
+.page-eventos .e-bodas figcaption.anim>.orn:first-child{transform:scale(.85);transition:opacity .7s ease,transform .7s var(--ease)}
+.page-eventos .e-bodas figcaption.anim>h3{transform:translateY(12px);transition:opacity .65s ease .15s,transform .65s var(--ease) .15s}
+.page-eventos .e-bodas figcaption.anim>p{transform:translateY(8px);transition:opacity .55s ease .25s,transform .55s var(--ease) .25s}
+.page-eventos .e-bodas figcaption.anim>.orn:last-child{transform:scale(.9);transition:opacity .7s ease .3s,transform .7s var(--ease) .3s}
+.page-eventos .e-bodas figcaption.anim.on>*{opacity:1;transform:none}
+
 /* Cierre */
 .page-eventos .banner{min-height:70svh;display:flex;align-items:flex-end;justify-content:center}
 
