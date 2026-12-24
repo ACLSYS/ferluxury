@@ -530,6 +530,14 @@ footer li a{display:inline-block;padding:6px 0}
 }
 
 
+/* Footer centrado */
+.fcenter{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:40px}
+.fcenter .tag{max-width:28ch}
+footer .fcenter .orn{justify-content:center;margin:22px 0}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px}
+.fcenter .social{margin-top:22px}
+footer .copy{text-align:center}
+
 /* ==========================================================================
    16. PÁGINA EVENTOS
    [DEV] Todo va bajo .page-eventos para no afectar otras páginas.
