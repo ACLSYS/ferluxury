@@ -289,6 +289,28 @@ nav a[aria-current="page"]::after,nav a:focus-visible::after{transform:scaleX(1)
 }
 
 
+/* Hero unificado: Home y páginas interiores. Para ajustar, editar aquí. */
+.hero,.page-hero{min-height:64vh;min-height:64svh;display:flex;align-items:flex-end;padding:140px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.hero .wrap,.page-hero .wrap{position:relative;top:auto;left:auto;right:auto;transform:none;width:100%}
+.hero .eyebrow,.page-hero .eyebrow{font-size:10px;margin-bottom:10px;color:rgba(255,255,255,.9)}
+.hero h1,.page-hero h1{font-size:clamp(28px,7.6vw,32px);line-height:1.12;max-width:24ch;margin:0 auto 14px;text-wrap:balance}
+.hero p,.page-hero p{font-size:14px;line-height:1.6;max-width:36ch;margin:0 auto;text-wrap:balance}
+.hero .btn,.page-hero .btn{margin-top:22px;min-height:44px}
+.page-hero:not(:has(.btn)) .wrap{padding-bottom:66px} /* sin botón: títulos a la misma altura */
+.hero::after{height:90px}
+.scroll-hint{display:none}
+@media (max-width:767px){ .hero p,.page-hero p{min-height:6.4em} } /* 4 líneas reservadas: títulos alineados */
+@media (min-width:768px){
+  .hero,.page-hero{padding-top:160px}
+  .hero .eyebrow,.page-hero .eyebrow{font-size:11px}
+  .hero h1,.page-hero h1{font-size:clamp(36px,3.4vw,46px);margin-bottom:16px}
+  .hero p,.page-hero p{font-size:15px;max-width:52ch}
+  .scroll-hint{display:none}
+}
+@media (min-width:1024px){
+  .hero,.page-hero{min-height:72vh;padding-bottom:56px}
+}
+
 /* ==========================================================================
    9. HOME · INTRODUCCIÓN (.letter y .intro)
    ========================================================================== */
@@ -793,3 +815,5 @@ footer .copy{text-align:center}
 ::view-transition-new(root){animation:entrada .9s ease .15s both}
 @keyframes salida{to{opacity:0}}
 @keyframes entrada{from{opacity:0}}
+
+.hero{min-height:100vh;min-height:100svh} /* Home a pantalla completa */
