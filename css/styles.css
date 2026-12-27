@@ -835,3 +835,7 @@ footer .copy{text-align:center}
 .ubi span{padding-left:12px;border-left:1px solid var(--gold);line-height:28px}
 .ubi b{font-size:20px;color:var(--gold)}
 @media (min-width:1024px){ .page-contacto .page-hero img.bg{object-position:center 25%} }
+@media (max-width:767px){
+  .hero p,.page-hero p{min-height:0}
+  .page-hero:not(:has(.btn)) .wrap{padding-bottom:20px}
+}
