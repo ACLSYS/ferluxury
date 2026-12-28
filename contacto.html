@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=ade122d3">
+<link rel="stylesheet" href="css/styles.css?v=a2d9e7c4">
 <script type="application/ld+json">
   
 {"@context": "https://schema.org", "@graph": [
@@ -72,9 +72,9 @@
     <div class="contact-grid">
       <div class="c-intro rv">
         <small class="eyebrow">Contacto</small>
-        <h2 class="sec-title" id="c-titulo">Cuéntanos tu idea.</h2>
+        <h2 class="sec-title" id="c-titulo">Hablemos de lo que imaginas.</h2>
         <div class="orn" aria-hidden="true"><i></i></div>
-        <p class="lede">Atendemos bodas, XV años y eventos especiales donde sea requerido.</p>
+        <p class="lede">No necesitas tenerlo todo planeado. Cuéntanos tu idea y juntos comenzaremos a darle forma.</p>
       <div class="oficina">
   <h3>Nuestra oficina</h3>
   <p>Conoce nuestra ubicación.</p>
@@ -88,40 +88,24 @@
 
       <form id="contactForm" class="c-card rv" novalidate>
         <div class="row">
-          <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required></div>
-          <div><label for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></div>
+          <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required aria-describedby="nombre-error"><p class="c-error" id="nombre-error"></p></div>
+          <div><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required aria-describedby="email-error"><p class="c-error" id="email-error"></p></div>
         </div>
         <div class="row">
-          <div><label for="tipo">Tipo de evento</label>
+          <div><label for="tipo">¿Qué tienes en mente?</label>
             <select id="tipo" name="tipo">
-              <option value="">Selecciona</option>
-              <optgroup label="Bodas">
-                <option value="Boda destino">Destino</option>
-                <option value="Boda en playa">Playa</option>
-                <option value="Boda en salón">Salón</option>
-                <option value="Boda en palapa">Palapa</option>
-                <option value="Boda en jardín">Jardín</option>
-                <option value="Boda temática">Temática</option>
-                <option value="Boda vanguardista">Vanguardista</option>
-                <option value="Boda igualitaria">Igualitaria</option>
-                <option value="Boda luxury">Luxury</option>
-              </optgroup>
-              <optgroup label="XV años">
-                <option value="XV Años">XV años</option>
-              </optgroup>
-              <optgroup label="Eventos">
-                <option value="Evento especial">Especial</option>
-                <option value="Evento empresarial">Empresarial</option>
-              </optgroup>
-              <optgroup label="Showroom">
-                <option value="Cita en showroom">Cita</option>
-              </optgroup>
+              <option value="">Selecciona una opción</option>
+              <option>Boda</option>
+              <option>XV años</option>
+              <option>Evento especial</option>
+              <option>Evento empresarial</option>
+              <option>Showroom</option>
+              <option>Otro</option>
             </select></div>
-          <div><label for="fecha">Mes y año aproximado</label><input id="fecha" name="fecha" type="month"></div>
+          <div><label for="fecha">¿Cuándo te gustaría celebrarlo?</label><input id="fecha" name="fecha" type="month" aria-describedby="fecha-ayuda"><p class="c-hint" id="fecha-ayuda">Opcional. Si aún no hay fecha, déjalo en blanco.</p></div>
         </div>
-        <div><label for="lugar">Ciudad y país del evento</label><input id="lugar" name="lugar" placeholder="¿Dónde será?"></div>
-        <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu evento"></textarea></div>
-        <div class="c-send"><button class="btn" type="submit">Enviar mensaje</button></div>
+        <div><label for="mensaje">Cuéntanos tu idea</label><textarea id="mensaje" name="mensaje" placeholder="Nos encantaría saber qué tienes en mente. Cuéntanos un poco sobre tu celebración, tus ideas o lo que te gustaría crear."></textarea></div>
+        <div class="c-send"><button class="btn" type="submit">Conversemos</button></div>
         <p id="msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -177,6 +161,6 @@
 </footer>
 
 <script src="js/main.js?v=06335e73"></script>
-<script src="js/contacto.js?v=fed1c535"></script>
+<script src="js/contacto.js?v=3266460a"></script>
 </body>
 </html>
