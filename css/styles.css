@@ -524,6 +524,50 @@ img.letter-photo{object-fit:cover;object-position:center 30%}
   .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px;align-items:start}
 }
 
+/* SERVICIOS */
+.srv-narrow{max-width:720px}
+.srv-narrow p{margin-top:14px}
+.srv-alt{background:var(--bg-2)}
+.srv-alt .lede{margin:16px auto 0}
+.srv-steps{display:grid;gap:36px;margin-top:48px;list-style:none}
+.srv-steps span{display:block;margin-bottom:8px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.srv-steps h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:26px;line-height:1.25;color:var(--ink)}
+.srv-steps p{max-width:34ch;margin:8px auto 0;font-size:13.5px}
+.srv-note{margin-top:24px}
+.srv-cta{margin-top:28px}
+@media (min-width:768px){.srv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .srv-steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .srv-steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* SERVICIOS: FOTOS */
+.duo,.svc-grid.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:center}
+.srv-split{text-align:center}
+.srv-split .txt p{margin-top:14px}
+.srv-sello{width:96px;margin:0 auto 20px}
+.fx{position:relative;margin:0}
+.fx .ph{z-index:1;aspect-ratio:4/3;overflow:hidden}
+.fx::before{content:"";position:absolute;inset:0;border:1px solid #D2BE98;transform:translate(12px,12px)}
+.fx.der::before{transform:translate(-12px,12px)}
+.srv-banda{padding-top:0;text-align:center}
+.srv-banda .fx::before{display:none}
+.srv-banda .ph{aspect-ratio:4/3}
+.srv-banda .wrap{margin-top:32px}
+.js-fx .fx .ph{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease)}
+.js-fx .fx.der .ph{clip-path:inset(0 0 0 100%)}
+.js-fx .fx::before{clip-path:inset(0 100% 100% 0);transition:clip-path 1.4s var(--ease) .5s}
+.js-fx .fx.ver .ph,.js-fx .fx.ver::before{clip-path:inset(0)}
+.js-fx .srv-split .txt,.js-fx .svc-grid .rv{transition-delay:.3s}
+@media (min-width:768px){
+  .duo,.svc-grid.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+  .duo.inv>.fx.der{order:2}
+  .srv-split{text-align:left}
+  .srv-split .orn{justify-content:flex-start}
+  .srv-sello{margin-left:0}
+  .srv-banda .ph{aspect-ratio:16/9}
+}
+
 /* ==========================================================================
    14. BANNER DE CIERRE (.banner)
    ========================================================================== */
